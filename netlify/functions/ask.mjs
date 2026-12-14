@@ -78,7 +78,9 @@ export default async (req, context) => {
       sources = lines[idx].replace(/^\s*SOURCES:\s*/i, '').split('|').map((s) => s.trim()).filter((s) => SOURCES.includes(s)).slice(0, 3);
       lines.splice(idx, 1);
     }
-    return json(200, { answer: lines.join('\n').trim(), sources, model: MODEL });
+    const answer = lines.join('\n').trim();
+    if (!answer) return json(502, { error: 'empty', stop: data.stop_reason || '', types: (data.content || []).map((c) => c.type), usage: data.usage || null });
+    return json(200, { answer, sources, model: MODEL });
   } catch (err) {
     console.error(err);
     return json(502, { error: 'upstream' });
