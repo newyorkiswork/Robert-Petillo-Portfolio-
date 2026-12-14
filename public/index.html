@@ -108,6 +108,20 @@ h1{margin:30px 0 0;font-weight:800;font-size:clamp(46px,7.6vw,104px);line-height
 .logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:32px}
 .logo img{max-width:100%;max-height:100%;object-fit:contain}
 
+/* products */
+.brandrow{margin-top:40px}
+.brandrow header{position:static;padding:0;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brandrow h3{margin:0;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em}
+.brandrow header p{margin:6px 0 0;color:#CFCCE8;font-size:15px;max-width:560px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--ink);font:700 18px Geist,sans-serif;cursor:pointer;transition:background .25s,transform .25s}
+.arrows button:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.strip{margin-top:20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(240px,28vw,320px);min-width:0;margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip img.contain{object-fit:contain;background:#fff;padding:22px}
+.strip figcaption{padding:14px 16px 16px;font-size:14px;line-height:1.45;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
 /* demo day */
 .demo{margin-top:44px;display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
 .demo figure{margin:0;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
@@ -169,11 +183,12 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 
 <header>
   <nav class="glass" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Robert Petillo, back to top"><img src="assets/headshot.jpg" alt=""><span>Robert Petillo</span></a>
+    <a class="brand" href="#top" aria-label="Robert Petillo, back to top"><img src="assets/headshot-sm.jpg" alt=""><span>Robert Petillo</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="links" id="navLinks">
       <a href="#ask">Ask</a>
       <a href="#proof">Proof</a>
+      <a href="#products">Products</a>
       <a href="#demo-day">Demo Day</a>
       <a href="#about">Story</a>
       <a href="#six-weeks">Six weeks</a>
@@ -185,7 +200,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 
 <main id="top">
 <section class="hero" id="ask">
-  <div class="pill glass in"><img src="assets/headshot.jpg" alt=""><span class="dot"></span>Independent consultant · Brooklyn, New York</div>
+  <div class="pill glass in"><img src="assets/headshot-sm.jpg" alt=""><span class="dot"></span>Independent consultant · Brooklyn, New York</div>
   <h1 class="in" style="animation-delay:.1s">Don't scroll my resume.<br><span class="serif shine">Ask it.</span></h1>
   <p class="lede in" style="animation-delay:.2s">I help small businesses solve one costly problem in six weeks, with artificial intelligence tools, websites, online stores and brands. Ask about anything I've built.</p>
 
@@ -213,6 +228,18 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
     <div class="tile logo"><img src="assets/myny-logo.jpg" alt="MYNY New York logo"></div>
     <div class="tile logo" style="padding:24px"><img src="assets/back-home-logo.jpg" alt="Back Home Seamoss logo"></div>
     <div class="tile glass stat"><div class="k">Energy incentives secured</div><div><div class="v" style="color:var(--peach);font-size:40px;line-height:1.05">$30,000 to $35,000</div><div class="d">For Henry Street Settlement, a community nonprofit, plus $2,000 to $3,000 a month in utility savings</div></div></div>
+  </div>
+</section>
+
+<section class="wrap pad reveal" id="products">
+  <h2 class="big">Real products. <span class="serif" style="color:var(--teal)">Real shelves.</span></h2>
+  <div class="brandrow" role="region" aria-label="Black Orchyd hot sauce photos">
+    <header><div><h3>Black Orchyd hot sauce</h3><p>2008 to 2013. An all-black habanero sauce, made at Nelson Farms and sold at Wegmans, Price Chopper, restaurants and colleges.</p></div><div class="arrows"><button type="button" data-strip="black-orchyd" data-dir="-1" aria-label="Previous Black Orchyd hot sauce photo">←</button><button type="button" data-strip="black-orchyd" data-dir="1" aria-label="Next Black Orchyd hot sauce photo">→</button></div></header>
+    <div class="strip" id="strip-black-orchyd" tabindex="0"><figure><img src="assets/black-orchyd-bottles.jpg" alt="Three bottles of Black Orchyd Original Forever Hot in a wooden crate" loading="lazy"><figcaption>Original Forever Hot, the all-black habanero sauce.</figcaption></figure><figure><img src="assets/black-orchyd-held.jpg" alt="A bottle of Black Orchyd Original Forever Hot held up to the camera" loading="lazy"><figcaption>The 8 ounce bottle.</figcaption></figure><figure><img class="contain" src="assets/black-orchyd-label.jpg" alt="The Black Orchyd label art" loading="lazy"><figcaption>The label: more than just a hot sauce.</figcaption></figure><figure><img src="assets/black-orchyd-tasting.jpg" alt="A Black Orchyd taste testing table with signs and a comment box" loading="lazy"><figcaption>A taste testing, collecting customer feedback on every flavor.</figcaption></figure><figure><img src="assets/black-orchyd-jug.jpg" alt="A 64 ounce jug of Black Orchyd Original Forever Hot" loading="lazy"><figcaption>The 64 ounce jug.</figcaption></figure><figure><img src="assets/black-orchyd-robert-2011.jpg" alt="Robert with a bottle of Black Orchyd in 2011" loading="lazy"><figcaption>Me with Black Orchyd, 2011.</figcaption></figure></div>
+  </div>
+  <div class="brandrow" role="region" aria-label="Back Home Brands sea moss photos">
+    <header><div><h3>Back Home Brands sea moss</h3><p>2021 to 2024. Sea moss I sourced from Belize, then processed, bottled and sold online, at events and wholesale.</p></div><div class="arrows"><button type="button" data-strip="back-home" data-dir="-1" aria-label="Previous Back Home Brands sea moss photo">←</button><button type="button" data-strip="back-home" data-dir="1" aria-label="Next Back Home Brands sea moss photo">→</button></div></header>
+    <div class="strip" id="strip-back-home" tabindex="0"><figure><img src="assets/back-home-pineapple-mango.jpg" alt="A 16 ounce jar of Back Home Pineapple Mango sea moss gel" loading="lazy"><figcaption>Pineapple Mango sea moss gel, 16 ounce jar.</figcaption></figure><figure><img src="assets/back-home-turmeric-ginger.jpg" alt="Back Home Turmeric Ginger sea moss gel in 16 ounce and 2 ounce jars with fresh ginger and turmeric" loading="lazy"><figcaption>Turmeric Ginger in the 16 ounce and 2 ounce sizes, set up for an event.</figcaption></figure><figure><img src="assets/back-home-ginger.jpg" alt="A jar of Back Home Ginger sea moss gel beside fresh ginger root" loading="lazy"><figcaption>Ginger sea moss gel, launched for winter.</figcaption></figure><figure><img class="contain" src="assets/back-home-logo.jpg" alt="Back Home Seamoss logo" loading="lazy"><figcaption>The Back Home logo.</figcaption></figure></div>
   </div>
 </section>
 
@@ -263,7 +290,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 </section>
 </main>
 
-<button class="float-ask" id="floatAsk" type="button" aria-label="Ask about Robert's work"><img src="assets/headshot.jpg" alt="">Ask me</button>
+<button class="float-ask" id="floatAsk" type="button" aria-label="Ask about Robert's work"><img src="assets/headshot-sm.jpg" alt="">Ask me</button>
 <footer><span>© 2026 Robert Petillo</span><span>Grew up in Belize. Building in Brooklyn.</span></footer>
 
 <script>
@@ -287,7 +314,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const GO = { 'About Robert': ['#about'], 'Six-week engagement': ['#six-weeks'], 'Client work, 2025 – 2026': ['#work', 'client'], 'MusterCommand': ['#demo-day'], 'Black Orchyd, 2008 – 2013': ['#proof'], 'Back Home Brands, 2021 – 2024': ['#proof'], 'MYNY': ['#work', 'founder'], 'Apps and builds': ['#work', 'app'], 'Work history': ['#about'], 'Education and certifications': ['#about'], 'Contact': ['#contact'] };
+  const GO = { 'About Robert': ['#about'], 'Six-week engagement': ['#six-weeks'], 'Client work, 2025 – 2026': ['#work', 'client'], 'MusterCommand': ['#demo-day'], 'Black Orchyd, 2008 – 2013': ['#products'], 'Back Home Brands, 2021 – 2024': ['#products'], 'MYNY': ['#work', 'founder'], 'Apps and builds': ['#work', 'app'], 'Work history': ['#about'], 'Education and certifications': ['#about'], 'Contact': ['#contact'] };
   function go(label) { const g = GO[label]; if (!g) return; if (g[1]) { cat = g[1]; renderWork(); } const t = document.querySelector(g[0]); if (t) { t.classList.add('on'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } }
   const form = $('#askForm'), input = $('#q'), btn = $('#askBtn'), thread = $('#thread');
   const history = [];
@@ -307,7 +334,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
     busy = true; btn.disabled = true; input.value = '';
 
     const turn = el('div', 'turn glass');
-    const av = el('img', 'av'); av.src = 'assets/headshot.jpg'; av.alt = '';
+    const av = el('img', 'av'); av.src = 'assets/headshot-sm.jpg'; av.alt = '';
     const body = el('div'); body.style.cssText = 'flex:1 1 auto;min-width:0';
     body.append(el('div', 'q', 'You asked: ' + question));
     const think = el('div', 'thinking'); think.setAttribute('aria-label', 'Thinking'); think.innerHTML = '<i></i><i></i><i></i>';
@@ -348,6 +375,10 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
   }
   filters.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; renderWork(); }));
   grid.querySelectorAll('.ask-link').forEach((b) => b.addEventListener('click', () => { document.getElementById('ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); ask('Tell me more about ' + b.dataset.ask); }));
+
+  // Product photo strips
+  document.querySelectorAll('[data-strip]').forEach((b) => b.addEventListener('click', () => { const st = document.getElementById('strip-' + b.dataset.strip); const f = st.querySelector('figure'); st.scrollBy({ left: Number(b.dataset.dir) * (f ? f.offsetWidth + 14 : 300), behavior: reduce ? 'auto' : 'smooth' }); }));
+  document.querySelectorAll('.strip').forEach((st) => st.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); const f = st.querySelector('figure'); st.scrollBy({ left: (ev.key === 'ArrowRight' ? 1 : -1) * (f ? f.offsetWidth + 14 : 300), behavior: reduce ? 'auto' : 'smooth' }); } }));
 
   // Phone menu
   const nav = document.querySelector('nav'), menuBtn = $('#menuBtn');
