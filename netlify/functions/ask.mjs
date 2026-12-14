@@ -1,6 +1,7 @@
 // Netlify Function: POST /api/ask
 // Answers questions about Robert using only the facts in lib/facts.mjs.
-// Needs the ANTHROPIC_API_KEY environment variable set in Netlify (never in code).
+// Uses Netlify AI Gateway by default (Netlify injects ANTHROPIC_API_KEY and ANTHROPIC_BASE_URL).
+// To bill your own Anthropic account instead, set ANTHROPIC_API_KEY in Netlify; never put a key in code.
 
 import { FACTS, SOURCES } from '../../lib/facts.mjs';
 
@@ -61,12 +62,13 @@ export default async (req, context) => {
   messages.push({ role: 'user', content: question });
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const base = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/+$/, '');
+    const r = await fetch(base + '/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({ model: MODEL, max_tokens: 350, temperature: 0.3, system: SYSTEM, messages })
     });
-    if (!r.ok) { console.error('Anthropic error', r.status, await r.text()); return json(502, { error: 'upstream' }); }
+    if (!r.ok) { const detail = (await r.text()).slice(0, 300); console.error('Anthropic error', r.status, detail); return json(502, { error: 'upstream', status: r.status }); }
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('').trim();
     const lines = text.split('\n');

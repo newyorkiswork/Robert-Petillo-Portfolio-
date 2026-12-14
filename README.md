@@ -8,5 +8,5 @@ An AI-native portfolio: visitors can ask the site about Robert's work, and it an
 - `public/assets/`: photos and logos
 
 ## Setup on Netlify
-Add one environment variable in the Netlify project: `ANTHROPIC_API_KEY`.
+The ask box uses Netlify AI Gateway, so no API key is needed. To bill your own Anthropic account instead, add `ANTHROPIC_API_KEY` in Netlify.
 Without it, the ask box still works using built-in offline answers.
