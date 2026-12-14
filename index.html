@@ -7,7 +7,11 @@
 <meta name="description" content="Robert Petillo helps small businesses solve one costly problem in six weeks with artificial intelligence tools, websites, online stores and brands. Ask the site anything about his work.">
 <meta property="og:title" content="Robert Petillo, Ask Me">
 <meta property="og:description" content="Don't scroll my resume. Ask it.">
-<meta property="og:image" content="assets/headshot.jpg">
+<meta property="og:image" content="https://portfolio-rho-opal-62.vercel.app/assets/headshot.jpg">
+<meta property="og:url" content="https://portfolio-rho-opal-62.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portfolio-rho-opal-62.vercel.app/">
 <meta name="theme-color" content="#0B0B12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2319D3C5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='%230B0B12'%3ERP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +49,16 @@ nav{max-width:1080px;margin:16px auto 0;border-radius:999px;padding:8px 8px 8px 
 .links a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .links a.cta{margin-left:6px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700}
 .links a.cta:hover{background:var(--teal);color:var(--bg)}
-@media (max-width:760px){.links a:not(.cta):not(.keep){display:none}.brand span{display:none}}
+.menu-btn{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer}
+@media (max-width:760px){.menu-btn{display:inline-flex;align-items:center}.links a:not(.cta){display:none}.brand span{display:none}
+ nav.open{flex-wrap:wrap;border-radius:28px}
+ nav.open .links{order:3;flex-basis:100%;flex-direction:column;align-items:stretch;padding:6px 0 4px}
+ nav.open .links a{display:flex;min-height:48px;align-items:center;font-size:16px}
+ nav.open .links a.cta{margin:6px 0 0;justify-content:center}}
+.float-ask{position:fixed;right:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 8px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--teal),var(--violet));color:var(--bg);font:700 16px Geist,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .35s,transform .35s}
+.float-ask img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid rgba(11,11,18,.35)}
+.float-ask.show{opacity:1;transform:none;pointer-events:auto}
+.src-go{cursor:pointer;font:inherit;min-height:32px}.src-go:hover{background:rgba(25,211,197,.25)}
 
 /* hero */
 .hero{max-width:1080px;margin:0 auto;padding:100px 24px 80px;text-align:center}
@@ -125,12 +138,12 @@ h1{margin:30px 0 0;font-weight:800;font-size:clamp(46px,7.6vw,104px);line-height
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters button:hover{transform:translateY(-2px)}
 .work{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
-.work article{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.work article[hidden]{display:none}.work article{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 .work .meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .work h3{margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.2}
 .work p{margin:0;font-size:15px;line-height:1.55;color:#CFCCE8}
 .work .res{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;font-weight:600;color:var(--peach)}
-.work .ask-link{align-self:flex-start;background:none;border:0;padding:0;color:var(--teal);font:600 14px Geist,sans-serif;cursor:pointer}
+.work .ask-link{align-self:flex-start;background:none;border:0;padding:12px 0;min-height:44px;color:var(--teal);font:600 14px Geist,sans-serif;cursor:pointer}
 .work .ask-link:hover{text-decoration:underline}
 
 .pad{padding-top:40px;padding-bottom:110px}
@@ -141,12 +154,13 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.shine{color:var(--ink)}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <div class="orbs" aria-hidden="true">
   <div class="orb" style="width:620px;height:620px;left:-120px;top:-160px;background:#7C5CFF"></div>
   <div class="orb" style="width:520px;height:520px;right:-80px;top:60px;background:#19D3C5;animation-delay:-6s"></div>
@@ -155,9 +169,10 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 
 <header>
   <nav class="glass" aria-label="Main">
-    <a class="brand" href="#top"><img src="assets/headshot.jpg" alt=""><span>Robert Petillo</span></a>
-    <div class="links">
-      <a class="keep" href="#ask">Ask</a>
+    <a class="brand" href="#top" aria-label="Robert Petillo, back to top"><img src="assets/headshot.jpg" alt=""><span>Robert Petillo</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="links" id="navLinks">
+      <a href="#ask">Ask</a>
       <a href="#proof">Proof</a>
       <a href="#demo-day">Demo Day</a>
       <a href="#about">Story</a>
@@ -181,7 +196,8 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
   </form>
   <div class="chips in" role="group" aria-label="Suggested questions" id="chips" style="animation-delay:.4s"></div>
   <p class="note in" style="animation-delay:.5s">Answers come from an artificial intelligence that only knows my verified record. For anything else, email me.</p>
-  <div class="thread" id="thread" aria-live="polite"></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+  <div class="thread" id="thread"></div>
 </section>
 
 <section class="wrap pad reveal" id="proof">
@@ -196,7 +212,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
     <div class="tile glass stat"><div class="k">Small business partners</div><div><div class="v" style="color:var(--lav)">7 plus</div><div class="d">Through the Brooklyn and Manhattan Chambers of Commerce</div></div></div>
     <div class="tile logo"><img src="assets/myny-logo.jpg" alt="MYNY New York logo"></div>
     <div class="tile logo" style="padding:24px"><img src="assets/back-home-logo.jpg" alt="Back Home Seamoss logo"></div>
-    <div class="tile glass stat"><div class="k">Energy incentives secured</div><div><div class="v" style="color:var(--peach);font-size:54px">$35,000</div><div class="d">Up to that amount for Henry Street Settlement, a community nonprofit</div></div></div>
+    <div class="tile glass stat"><div class="k">Energy incentives secured</div><div><div class="v" style="color:var(--peach);font-size:40px;line-height:1.05">$30,000 to $35,000</div><div class="d">For Henry Street Settlement, a community nonprofit, plus $2,000 to $3,000 a month in utility savings</div></div></div>
   </div>
 </section>
 
@@ -220,34 +236,34 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
   <h2 class="big">From Belize <span class="serif" style="color:var(--peach)">to Brooklyn.</span></h2>
   <div class="about">
     <div class="portrait"><img src="assets/headshot.jpg" alt="Professional headshot of Robert Petillo" loading="lazy"></div>
-    <ol class="steps" id="steps"></ol>
+    <ol class="steps" id="steps"><li class="step glass tile"><div class="yr">Belize</div><div><h3>Where it started</h3><p>I grew up selling my grandmother&#x27;s baked goods and farm produce, and worked as a server in my family&#x27;s restaurant.</p></div></li><li class="step glass tile"><div class="yr">College</div><div><h3>Morrisville and Nelson Farms</h3><p>Business at Morrisville State College, and food product development at Nelson Farms. My first technology fix for a small business: barcode inventory that ended daily hand counts.</p></div></li><li class="step glass tile"><div class="yr">2008 – 2013</div><div><h3>Black Orchyd hot sauce</h3><p>Started at 18. An all-black habanero sauce, a Demo Day win at the Syracuse Student Sandbox, and shelves at Wegmans and Price Chopper. I helped other local makers get there too.</p></div></li><li class="step glass tile"><div class="yr">2014 – 2019</div><div><h3>Sales and the road</h3><p>I ran my own lighting distribution through Esquire Lighting Group, sold energy-efficient lighting in Belize, then drove and managed at SNL Transport.</p></div></li><li class="step glass tile"><div class="yr">2020 – 2023</div><div><h3>Technology and energy</h3><p>Network and desktop support at Kings County Hospital, rebates for more than 100 commercial clients at Willdan, and energy audits and incentives at Henry Street Settlement.</p></div></li><li class="step glass tile"><div class="yr">2021 – 2024</div><div><h3>Back Home Brands</h3><p>I co-founded a sea moss business, sourcing from Belize and selling online, at events and wholesale, including a weekly account with Veggie Castle.</p></div></li><li class="step glass tile"><div class="yr">2023 – 2026</div><div><h3>Inside New York buildings</h3><p>Electric vehicle charging feasibility across more than 20 New York State properties at Soulful Synergy, then building, programming and commissioning building controls at Tec-Systems.</p></div></li><li class="step glass tile"><div class="yr">2025 – Now</div><div><h3>Artificial intelligence, for owners</h3><p>Artificial Intelligence Native Builder Fellow at Pursuit. I consult small businesses through the Brooklyn and Manhattan Chambers of Commerce, and now package that work as six-week projects that solve one problem.</p></div></li></ol>
   </div>
 </section>
 
 <section class="wrap pad reveal" id="six-weeks">
   <h2 class="big">Six weeks. <span class="serif" style="color:var(--teal)">One problem solved.</span></h2>
-  <div class="grid4" id="weeks"></div>
+  <div class="grid4" id="weeks"><div class="card glass tile"><div class="eyebrow">Week 0</div><div class="t">Discovery</div><div class="b">A free call to find the one problem costing you the most.</div></div><div class="card glass tile"><div class="eyebrow">Weeks 1 – 2</div><div class="t">Map</div><div class="b">I learn how you run today and we agree on what success looks like.</div></div><div class="card glass tile"><div class="eyebrow">Weeks 3 – 5</div><div class="t">Build</div><div class="b">I build the tool, site or brand and test every step with you.</div></div><div class="card glass tile"><div class="eyebrow">Week 6</div><div class="t">Launch</div><div class="b">You go live, your team learns it, and you own everything.</div></div></div>
 </section>
 
 <section class="wrap pad reveal" id="work">
   <h2 class="big">Things I've <span class="serif" style="color:var(--peach)">built.</span></h2>
-  <div class="filters" role="group" aria-label="Filter work by category" id="filters"></div>
-  <div class="work" id="workGrid"></div>
+  <div class="filters" role="group" aria-label="Filter work by category" id="filters"><button type="button" data-cat="all" aria-pressed="true">Everything</button><button type="button" data-cat="client" aria-pressed="false">Client work</button><button type="button" data-cat="app" aria-pressed="false">Apps</button><button type="button" data-cat="founder" aria-pressed="false">Founder</button></div>
+  <div class="work" id="workGrid"><article class="glass tile" data-cat="client"><div class="meta"><span style="color:var(--teal)">Client</span><span style="color:var(--mute)">2026</span></div><h3>Online store, pepper and hot honey brand</h3><p>Store, checkout, and order and wholesale emails routed to the right inboxes, with automatic replies.</p><button type="button" class="ask-link" data-ask="Online store, pepper and hot honey brand">Ask about this →</button><div class="res">Tested end to end, approved and paid.</div></article><article class="glass tile" data-cat="client"><div class="meta"><span style="color:var(--teal)">Client</span><span style="color:var(--mute)">2026</span></div><h3>Brand for an insurance agency</h3><p>Logo, brand package and business card for a new agency.</p><button type="button" class="ask-link" data-ask="Brand for an insurance agency">Ask about this →</button><div class="res">Logo and brand package finished.</div></article><article class="glass tile" data-cat="client"><div class="meta"><span style="color:var(--teal)">Client</span><span style="color:var(--mute)">2026</span></div><h3>Streaming platform for a film distributor</h3><p>An app where viewers watch and download his films on his own platform.</p><button type="button" class="ask-link" data-ask="Streaming platform for a film distributor">Ask about this →</button><div class="res">His films in one place, on his terms.</div></article><article class="glass tile" data-cat="client"><div class="meta"><span style="color:var(--teal)">Client</span><span style="color:var(--mute)">2026</span></div><h3>Custom rose ordering for a florist</h3><p>Customers choose their own roses, colors and style.</p><button type="button" class="ask-link" data-ask="Custom rose ordering for a florist">Ask about this →</button><div class="res">A ready-made product became a custom one.</div></article><article class="glass tile" data-cat="app"><div class="meta"><span style="color:var(--teal)">Team app</span><span style="color:var(--mute)">Oct 2026</span></div><h3>MusterCommand</h3><p>An evacuation app built with Sam McFarlane and fellow Pursuit builders. My part: architecture, testing, and the pitch and business side.</p><button type="button" class="ask-link" data-ask="MusterCommand">Ask about this →</button><div class="res">Presented at Con Edison Demo Day.</div></article><article class="glass tile" data-cat="app"><div class="meta"><span style="color:var(--teal)">App</span><span style="color:var(--mute)">In progress</span></div><h3>Fit For You</h3><p>Browse nonprofit clothing closets in your size, reserve professional clothes and get them tailored.</p><button type="button" class="ask-link" data-ask="Fit For You">Ask about this →</button><div class="res">Pilot planned with a nonprofit closet.</div></article><article class="glass tile" data-cat="app"><div class="meta"><span style="color:var(--teal)">App</span><span style="color:var(--mute)"></span></div><h3>Video content engine</h3><p>Turns long videos into short clips, captions and quotes.</p><button type="button" class="ask-link" data-ask="Video content engine">Ask about this →</button><div class="res">Faster content for LinkedIn and Instagram.</div></article><article class="glass tile" data-cat="app"><div class="meta"><span style="color:var(--teal)">App</span><span style="color:var(--mute)"></span></div><h3>Jane</h3><p>A voice shopping assistant for MYNY that helps customers find pieces by talking.</p><button type="button" class="ask-link" data-ask="Jane">Ask about this →</button><div class="res">Built for MYNY.</div></article><article class="glass tile" data-cat="founder"><div class="meta"><span style="color:var(--teal)">Founder</span><span style="color:var(--mute)">Sep 2008 – Dec 2013</span></div><h3>Black Orchyd hot sauce</h3><p>An all-black habanero sauce grown through Syracuse incubators.</p><button type="button" class="ask-link" data-ask="Black Orchyd hot sauce">Ask about this →</button><div class="res">Sales up 60 percent, profit up 30 percent.</div></article><article class="glass tile" data-cat="founder"><div class="meta"><span style="color:var(--teal)">Co-founder</span><span style="color:var(--mute)">Feb 2021 – Oct 2024</span></div><h3>Back Home Brands sea moss</h3><p>Sourced from Belize; online, event and wholesale sales.</p><button type="button" class="ask-link" data-ask="Back Home Brands sea moss">Ask about this →</button><div class="res">Weekly wholesale account with Veggie Castle.</div></article><article class="glass tile" data-cat="founder"><div class="meta"><span style="color:var(--teal)">Founder</span><span style="color:var(--mute)">Now</span></div><h3>MYNY</h3><p>A New York luxury brand I am building.</p><button type="button" class="ask-link" data-ask="MYNY">Ask about this →</button><div class="res">In progress.</div></article></div>
 </section>
 
-<section class="reveal" id="contact" style="padding:130px 24px;text-align:center;overflow:hidden">
-  <div class="orb" aria-hidden="true" style="width:560px;height:560px;left:50%;top:50%;margin:-280px 0 0 -280px;background:#7C5CFF;opacity:.4"></div>
+<section class="reveal" id="contact" style="padding:130px 24px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#19D3C5 0%,#3FE0B8 45%,#B6F36A 100%);color:#0B0B12">
   <div style="position:relative;max-width:820px;margin:0 auto">
-    <h2 class="big" style="font-size:clamp(44px,6.4vw,92px)">What's costing you<br><span class="serif" style="color:var(--teal)">the most time?</span></h2>
-    <p class="lede" style="max-width:520px">The first conversation is free. You leave knowing what we can fix in six weeks.</p>
+    <h2 class="big" style="font-size:clamp(44px,6.4vw,92px)">What's costing you<br><span class="serif">the most time?</span></h2>
+    <p class="lede" style="max-width:520px;color:#14202A">The first conversation is free. You leave knowing what we can fix in six weeks.</p>
     <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a class="btn light" href="mailto:rpetillo7@gmail.com?subject=Discovery%20call">rpetillo7@gmail.com</a>
-      <a class="btn glass" href="https://www.linkedin.com/in/robertpetillo" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" style="background:#0B0B12;color:#F5F4FF" href="mailto:rpetillo7@gmail.com?subject=Discovery%20call">rpetillo7@gmail.com</a>
+      <a class="btn" style="background:rgba(255,255,255,.55);color:#0B0B12;border:1px solid rgba(11,11,18,.2)" href="https://www.linkedin.com/in/robertpetillo" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 </main>
 
+<button class="float-ask" id="floatAsk" type="button" aria-label="Ask about Robert's work"><img src="assets/headshot.jpg" alt="">Ask me</button>
 <footer><span>© 2026 Robert Petillo</span><span>Grew up in Belize. Building in Brooklyn.</span></footer>
 
 <script>
@@ -258,18 +274,21 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
     { q: 'How do the six weeks work?', k: ['six','week','process','how','price','cost'], a: 'Week 0 is a free discovery call to find the one problem costing you the most. In weeks 1 and 2 I map how you run today. In weeks 3 to 5 I build and test it with you. In week 6 you launch, your team learns it, and you own everything.', src: ['Six-week engagement'] },
     { q: 'Show me your proof', k: ['proof','result','number','grow','success'], a: 'I took my own hot sauce, Black Orchyd, onto Wegmans and Price Chopper shelves with sales up 60 percent. I secured $30,000 to $35,000 in energy incentives for Henry Street Settlement, and I commissioned 15 to 20 commercial building systems a year at Tec-Systems.', src: ['Black Orchyd, 2008 – 2013','Work history'] },
     { q: 'Who have you helped?', k: ['who','client','help','restaurant','store','shop','business'], a: 'More than seven small businesses through the Brooklyn and Manhattan Chambers of Commerce, including an online store for an Italian pepper and hot honey brand, a brand for an insurance agency, a streaming platform for an African film distributor, and custom rose ordering for a florist. For your business, we start with the one thing costing you the most time.', src: ['Client work, 2025 – 2026'] },
+    { q: 'How would you help my business?', chip: false, k: ['help my','my restaurant','my store','my shop','my business','my salon','my company','my nonprofit'], a: 'We would start with a free discovery call to find the one problem costing you the most time or money, such as answering customers, taking orders or organizing paperwork. Then in six weeks I map it, build the fix with you, test every step and hand it over so you own it.', src: ['Six-week engagement','Client work, 2025 – 2026'] },
     { q: 'Tell me about Demo Day', k: ['demo','muster','con ed','edison','sam','evacuation'], a: 'Sam McFarlane and I presented MusterCommand, an evacuation app our team built through the Pursuit fellowship, to Con Edison at Demo Day in October 2026. My part was the architecture, the testing, and the pitch and business side.', src: ['MusterCommand'] },
     { q: 'Your story in 30 seconds', k: ['story','about','background','belize'], a: "I grew up in Belize selling my grandmother's baked goods. I started Black Orchyd hot sauce at 18 and got it into Wegmans. Then lighting sales, energy audits and building automation in New York City. Now I am an Artificial Intelligence Native Builder Fellow at Pursuit, building tools for small businesses.", src: ['About Robert','Black Orchyd, 2008 – 2013'] }
   ];
   const fallback = (t) => {
     t = t.toLowerCase(); let best = null, score = 0;
-    QA.forEach((x) => { const s = x.k.filter((w) => t.includes(w)).length; if (s > score) { score = s; best = x; } });
+    QA.forEach((x) => { const s = x.k.reduce((n, w) => n + (t.includes(w) ? (w.includes(' ') ? 2 : 1) : 0), 0); if (s > score) { score = s; best = x; } });
     return best ? { answer: best.a, sources: best.src } : { answer: 'Good question. The quickest way to a real answer is a free discovery call: tell me what is costing your business the most time, and I will tell you what we can fix in six weeks. Email rpetillo7@gmail.com.', sources: ['Contact'] };
   };
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const GO = { 'About Robert': ['#about'], 'Six-week engagement': ['#six-weeks'], 'Client work, 2025 – 2026': ['#work', 'client'], 'MusterCommand': ['#demo-day'], 'Black Orchyd, 2008 – 2013': ['#proof'], 'Back Home Brands, 2021 – 2024': ['#proof'], 'MYNY': ['#work', 'founder'], 'Apps and builds': ['#work', 'app'], 'Work history': ['#about'], 'Education and certifications': ['#about'], 'Contact': ['#contact'] };
+  function go(label) { const g = GO[label]; if (!g) return; if (g[1]) { cat = g[1]; renderWork(); } const t = document.querySelector(g[0]); if (t) { t.classList.add('on'); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } }
   const form = $('#askForm'), input = $('#q'), btn = $('#askBtn'), thread = $('#thread');
   const history = [];
   let busy = false;
@@ -306,9 +325,10 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
     } catch { res = fallback(question); }
 
     think.remove();
-    const a = el('p', 'a'); body.append(a);
+    const a = el('p', 'a'); a.setAttribute('aria-hidden', 'true'); body.append(a);
+    $('#live').textContent = res.answer;
     typeOut(a, res.answer, () => {
-      if (res.sources.length) { const s = el('div', 'srcs'); res.sources.forEach((x) => s.append(el('span', 'src', x))); body.append(s); }
+      if (res.sources.length) { const s = el('div', 'srcs'); s.append(el('span', 'q', 'Jump to:')); res.sources.forEach((x) => { if (GO[x]) { const b = el('button', 'src src-go', x + ' →'); b.type = 'button'; b.onclick = () => go(x); s.append(b); } else s.append(el('span', 'src', x)); }); body.append(s); }
       history.push({ q: question, a: res.answer });
       busy = false; btn.disabled = false;
     });
@@ -316,60 +336,28 @@ footer{max-width:1180px;margin:0 auto;padding:26px 24px 36px;display:flex;flex-w
 
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
   const chips = $('#chips');
-  QA.forEach((x) => { const b = el('button', 'chip', x.q); b.type = 'button'; b.onclick = () => ask(x.q); chips.append(b); });
+  QA.filter((x) => x.chip !== false).forEach((x) => { const b = el('button', 'chip', x.q); b.type = 'button'; b.onclick = () => ask(x.q); chips.append(b); });
 
-  // Journey
-  const STEPS = [
-    ['Belize', 'Where it started', "I grew up selling my grandmother's baked goods and farm produce, and worked as a server in my family's restaurant."],
-    ['College', 'Morrisville and Nelson Farms', "Business at Morrisville State College, then food product development at Nelson Farms. My first technology fix for a small business: barcode inventory that ended daily hand counts."],
-    ['2008 – 2013', 'Black Orchyd hot sauce', 'Started at 18. An all-black habanero sauce, a Demo Day win at the Syracuse Student Sandbox, and shelves at Wegmans and Price Chopper. I helped other local makers get there too.'],
-    ['2014 – 2019', 'Sales and the road', 'I ran my own lighting distribution through Esquire Lighting Group, sold energy-efficient lighting in Belize, then drove and managed at SNL Transport.'],
-    ['2020 – 2023', 'Technology and energy', 'Network and desktop support at Kings County Hospital, rebates for more than 100 commercial clients at Willdan, and energy audits and incentives at Henry Street Settlement.'],
-    ['2021 – 2024', 'Back Home Brands', 'I co-founded a sea moss business, sourcing from Belize and selling online, at events and wholesale, including a weekly account with Veggie Castle.'],
-    ['2023 – 2026', 'Inside New York buildings', 'Electric vehicle charging feasibility across more than 20 New York State properties at Soulful Synergy, then building, programming and commissioning building controls at Tec-Systems.'],
-    ['2025 – Now', 'Artificial intelligence, for owners', 'Artificial Intelligence Native Builder Fellow at Pursuit. I consult small businesses through the Brooklyn and Manhattan Chambers of Commerce, and now package that work as six-week projects that solve one problem.']
-  ];
-  const steps = $('#steps');
-  STEPS.forEach(([yr, t, b]) => { const li = el('li', 'step glass tile'); const right = el('div'); right.append(el('h3', '', t), el('p', '', b)); li.append(el('div', 'yr', yr), right); steps.append(li); });
-
-  const WEEKS = [
-    ['Week 0', 'Discovery', 'A free call to find the one problem costing you the most.'],
-    ['Weeks 1 – 2', 'Map', 'I learn how you run today and we agree on what success looks like.'],
-    ['Weeks 3 – 5', 'Build', 'I build the tool, site or brand and test every step with you.'],
-    ['Week 6', 'Launch', 'You go live, your team learns it, and you own everything.']
-  ];
-  const weeks = $('#weeks');
-  WEEKS.forEach(([w, t, b]) => { const c = el('div', 'card glass tile'); c.append(el('div', 'eyebrow', w), el('div', 't', t), el('div', 'b', b)); weeks.append(c); });
-
-  const CATS = [['all', 'Everything'], ['client', 'Client work'], ['app', 'Apps'], ['founder', 'Founder']];
-  const WORK = [
-    ['client', 'Client', '2026', 'Online store, pepper and hot honey brand', 'Store, checkout, and order and wholesale emails routed to the right inboxes, with automatic replies.', 'Tested end to end, approved and paid.'],
-    ['client', 'Client', '2026', 'Brand for an insurance agency', 'Logo, brand package and business card for a new agency.', 'Logo and brand package finished.'],
-    ['client', 'Client', '2026', 'Streaming platform for a film distributor', 'An app where viewers watch and download his films on his own platform.', 'His films in one place, on his terms.'],
-    ['client', 'Client', '2026', 'Custom rose ordering for a florist', 'Customers choose their own roses, colors and style.', 'A ready-made product became a custom one.'],
-    ['app', 'Team app', 'Oct 2026', 'MusterCommand', 'An evacuation app built with Sam McFarlane and fellow Pursuit builders. My part: architecture, testing, and the pitch and business side.', 'Presented at Con Edison Demo Day.'],
-    ['app', 'App', 'In progress', 'Fit For You', 'Browse nonprofit clothing closets in your size, reserve professional clothes and get them tailored.', 'Pilot planned with a nonprofit closet.'],
-    ['app', 'App', '', 'Video content engine', 'Turns long videos into short clips, captions and quotes.', 'Faster content for LinkedIn and Instagram.'],
-    ['app', 'App', '', 'Jane', 'A voice shopping assistant for MYNY that helps customers find pieces by talking.', 'Shopping by conversation.'],
-    ['founder', 'Founder', 'Sep 2008 – Dec 2013', 'Black Orchyd hot sauce', 'An all-black habanero sauce grown through Syracuse incubators.', 'Sales up 60 percent, profit up 30 percent.'],
-    ['founder', 'Co-founder', 'Feb 2021 – Oct 2024', 'Back Home Brands sea moss', 'Sourced from Belize; online, event and wholesale sales.', 'Weekly wholesale account with Veggie Castle.'],
-    ['founder', 'Founder', 'Now', 'MYNY', 'A New York luxury brand I am building.', 'In progress.']
-  ];
+  // Work filter (content is in the HTML; this only shows and hides cards)
   let cat = 'all';
   const filters = $('#filters'), grid = $('#workGrid');
   function renderWork() {
-    filters.innerHTML = ''; grid.innerHTML = '';
-    CATS.forEach(([id, label]) => { const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', String(id === cat)); b.onclick = () => { cat = id; renderWork(); }; filters.append(b); });
-    WORK.filter((w) => cat === 'all' || w[0] === cat).forEach(([, tag, when, title, body, result], i) => {
-      const a = el('article', 'glass tile'); a.style.animationDelay = (i * 0.05) + 's';
-      const meta = el('div', 'meta'); const t1 = el('span', '', tag); t1.style.color = 'var(--teal)'; const t2 = el('span', '', when); t2.style.color = 'var(--mute)'; meta.append(t1, t2);
-      const more = el('button', 'ask-link', 'Ask about this →'); more.type = 'button';
-      more.onclick = () => { document.getElementById('ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); ask('Tell me more about ' + title); };
-      a.append(meta, el('h3', '', title), el('p', '', body), more, el('div', 'res', result));
-      grid.append(a);
-    });
+    filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    let i = 0;
+    grid.querySelectorAll('article').forEach((a) => { const show = cat === 'all' || a.dataset.cat === cat; a.hidden = !show; if (show) { a.style.animation = 'none'; void a.offsetWidth; a.style.animation = ''; a.style.animationDelay = (i++ * 0.05) + 's'; } });
   }
-  renderWork();
+  filters.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; renderWork(); }));
+  grid.querySelectorAll('.ask-link').forEach((b) => b.addEventListener('click', () => { document.getElementById('ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); ask('Tell me more about ' + b.dataset.ask); }));
+
+  // Phone menu
+  const nav = document.querySelector('nav'), menuBtn = $('#menuBtn');
+  menuBtn.onclick = () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
+  document.querySelectorAll('#navLinks a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }));
+
+  // Floating ask button once the hero ask box is out of view
+  const fab = $('#floatAsk');
+  fab.onclick = () => { document.getElementById('ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 500); };
+  if ('IntersectionObserver' in window) { const fo = new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }); fo.observe(form); }
 
   // Scroll reveal
   if ('IntersectionObserver' in window && !reduce) {
