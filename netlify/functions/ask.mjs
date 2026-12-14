@@ -66,7 +66,7 @@ export default async (req, context) => {
     const r = await fetch(base + '/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 350, temperature: 0.3, system: SYSTEM, messages })
+      body: JSON.stringify({ model: MODEL, max_tokens: 350, system: SYSTEM, messages })
     });
     if (!r.ok) { const detail = (await r.text()).slice(0, 300); console.error('Anthropic error', r.status, detail); let reason = ''; try { reason = String(JSON.parse(detail)?.error?.message || '').slice(0, 160); } catch {} return json(502, { error: 'upstream', status: r.status, reason }); }
     const data = await r.json();
