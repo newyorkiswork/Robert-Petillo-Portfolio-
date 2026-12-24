@@ -1,5 +1,7 @@
 [build]
   publish = "public"
+  # Skip Netlify builds for any branch but main, so the Cloudflare branch uses no Netlify credits
+  ignore = "test \"$BRANCH\" != \"main\""
   functions = "netlify/functions"
 
 [[headers]]
