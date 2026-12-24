@@ -87,14 +87,16 @@ const FACTS = `
 - A.I Wear: an online clothing store for Robert's artificial intelligence themed apparel line (collections "AI Runs on Tokens" and "AI Runs on Data").
 - Rest Stop: an app to find clean, safe, well-stocked public restrooms, with ratings and directions.
 - ORCHYD STITCH: an embroidery digitizing engine he built from scratch that turns artwork into stitch files for commercial embroidery machines.
-- FortyLaunch: for a client audition, built a landing page and an operations dashboard for a product studio, bringing its client pipeline, conversations, documents and calendar into one workspace with a daily briefing. The dashboard is linked on the site. Do not recite its client names, contacts or deal amounts in answers.
+- FortyLaunch: Robert built, for a busy product studio, both its launch website (fortylaunch.netlify.app, where visitors describe an idea and get a first launch sketch) and an artificial intelligence operations system that keeps its pipeline, email, contracts, documents, calendar and deals in one place, with a daily briefing. Both are linked on the site. Do not recite its client names, contacts or deal amounts in answers.
+- Climate Tech Funding Tracker (August 2025), built with Anthony: an artificial intelligence tool that collects climate technology funding news, extracts each company, amount, investor and stage, classifies sectors, and shows trends in a dashboard with search, filters and export. A lower-cost alternative to PitchBook or CB Insights. The code is public on GitHub and linked on the site.
 - Other builds: a job search platform, a price-match shopping app, a private family photo and notes app, and a civic app that shows people who represents them.
 
 ## Who each build is for, and its impact
 - Online store for the pepper and hot honey brand: for a family-run maker selling to shoppers and wholesale buyers. Impact: every flow tested end to end; approved by the owner and paid in full.
 - Coopers Insurance Hub brand: for a new agency entering a crowded local market. Impact: logo and brand package finished and ready for print.
 - Custom rose ordering: for a florist and customers who want personal arrangements.
-- FortyLaunch dashboard: for studio founders managing many client relationships. Built as a working demo for a client audition.
+- FortyLaunch: for studio founders running many clients, contracts and launches. Impact: both the site and the operations system are live.
+- Climate Tech Funding Tracker: for investors, analysts and founders following climate funding. A lower-cost alternative to paid funding databases.
 - MusterCommand: for safety and facilities teams in large buildings. Impact: presented to Con Edison at Demo Day, October 2026.
 - HVAC Hub: for contractors and fleet operators in New York City and Northern New Jersey. A working demo designed to cut wasted truck trips and parts delays.
 - Load Cushion: for Con Edison Energy Services planners. A demo on sample data that helps planners see future load before it arrives.
