@@ -373,6 +373,7 @@ body{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px
     { q: 'Show me your proof', k: ['proof','result','number','grow','success'], a: 'I took my own hot sauce, Black Orchyd, onto Wegmans and Price Chopper shelves with sales up 60 percent. I secured $30,000 to $35,000 in energy incentives for Henry Street Settlement, and I commissioned 15 to 20 commercial building systems a year at Tec-Systems.', src: ['Black Orchyd, 2008 – 2013','Work history'] },
     { q: 'Who have you helped?', k: ['who','client','help','restaurant','store','shop','business'], a: 'More than seven small businesses through the Brooklyn and Manhattan Chambers of Commerce, including an online store for an Italian pepper and hot honey brand, a brand for an insurance agency, a streaming platform for an African film distributor, and custom rose ordering for a florist. For your business, we start with the one thing costing you the most time.', src: ['Client work, 2025 – 2026'] },
     { q: 'How would you help my business?', chip: false, k: ['help my','my restaurant','my store','my shop','my business','my salon','my company','my nonprofit'], a: 'We would start with a free discovery call to find the one problem costing you the most time or money, such as answering customers, taking orders or organizing paperwork. Then in six weeks I map it, build the fix with you, test every step and hand it over so you own it.', src: ['Six-week engagement','Client work, 2025 – 2026'] },
+    { q: 'What did you build with Sam?', chip: false, k: ['with sam','sam mcfarlane','partner','together','hvac','load cushion','futuristic','team'], a: 'Sam McFarlane, my partner from the Pursuit fellowship, and I have four builds together: MusterCommand, the evacuation app we presented to Con Edison; HVAC Hub for heating and cooling contractors; Load Cushion, a load planning console for Con Edison Energy Services; and the Futuristic Builder Hub team site.', src: ['Partnership with Sam McFarlane'] },
     { q: 'Tell me about Demo Day', k: ['demo','muster','con ed','edison','sam','evacuation'], a: 'Sam McFarlane and I presented MusterCommand, an evacuation app our team built through the Pursuit fellowship, to Con Edison at Demo Day in October 2026. My part was the architecture, the testing, and the pitch and business side.', src: ['MusterCommand'] },
     { q: 'Your story in 30 seconds', k: ['story','about','background','belize'], a: "I grew up in Belize selling my grandmother's baked goods. I started Black Orchyd hot sauce at 18 and got it into Wegmans. Then lighting sales, energy audits and building automation in New York City. Now I am an Artificial Intelligence Native Builder Fellow at Pursuit, building tools for small businesses.", src: ['About Robert','Black Orchyd, 2008 – 2013'] }
   ];
@@ -421,8 +422,8 @@ body{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.answer) res = { answer: j.answer, sources: j.sources || [] };
       else if (r.status === 429 && j.error) res = { answer: j.error, sources: [] };
-      else res = fallback(question);
-    } catch { res = fallback(question); }
+      else { res = fallback(question); document.title = document.title.split(' | e:')[0] + ' | e:' + r.status + ' ' + JSON.stringify(j).slice(0, 140); }
+    } catch (e) { res = fallback(question); document.title = document.title.split(' | e:')[0] + ' | e:x ' + String(e).slice(0, 80); }
 
     think.remove();
     const a = el('p', 'a'); a.setAttribute('aria-hidden', 'true'); body.append(a);
