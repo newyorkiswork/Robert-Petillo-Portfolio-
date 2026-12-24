@@ -1,9 +1,11 @@
 // Cloudflare Pages Function: POST /api/ask
-// Same rules as netlify/functions/ask.mjs. Needs ANTHROPIC_API_KEY set in the Cloudflare project's settings (never in code).
+// Same rules as netlify/functions/ask.mjs. Runs on Cloudflare Workers AI through the AI binding in wrangler.toml
+// (free daily allowance, no key). Falls back to Anthropic only if ANTHROPIC_API_KEY is set in the project.
 
 import { FACTS, SOURCES } from '../../lib/facts.mjs';
 
 const MODEL = 'claude-haiku-5-5';
+const CF_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const MAX_QUESTION = 400;
 const MAX_TURNS = 6;
 
@@ -36,13 +38,27 @@ ${FACTS}`;
 
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+
+function finish(text, model, info) {
+  const lines = String(text || '').split('\n');
+  let sources = [];
+  const idx = lines.findIndex((l) => /^\s*\**SOURCES:/i.test(l.trim()));
+  if (idx >= 0) {
+    sources = lines[idx].replace(/^\s*\**SOURCES:\**\s*/i, '').split('|').map((x) => x.replace(/\*/g, '').trim()).filter((x) => SOURCES.includes(x)).slice(0, 3);
+    lines.splice(idx);
+  }
+  const answer = lines.join('\n').replace(/\*\*/g, '').trim();
+  if (!answer) return json(502, { error: 'empty', ...info });
+  return json(200, { answer, sources, model });
+}
+
 export async function onRequest(context) {
   const req = context.request;
   const env = context.env || {};
   if (req.method !== 'POST') return json(405, { error: 'Use POST' });
 
   const key = env.ANTHROPIC_API_KEY;
-  if (!key) return json(503, { error: 'not_configured' });
+  if (!key && !env.AI) return json(503, { error: 'not_configured' });
 
   const ip = req.headers.get('cf-connecting-ip') || 'unknown';
   if (limited(ip)) return json(429, { error: 'Too many questions. Please try again in a few minutes, or email rpetillo7@gmail.com.' });
@@ -61,6 +77,17 @@ export async function onRequest(context) {
   }
   messages.push({ role: 'user', content: question });
 
+  if (!key && env.AI) {
+    try {
+      const out = await env.AI.run(CF_MODEL, { messages: [{ role: 'system', content: SYSTEM }, ...messages], max_tokens: 400, temperature: 0.3 });
+      const text = String(out?.response ?? out?.choices?.[0]?.message?.content ?? out?.result?.response ?? '').trim();
+      return finish(text, CF_MODEL, { stop: out?.choices?.[0]?.finish_reason || '' });
+    } catch (err) {
+      console.error('Workers AI error', String(err));
+      return json(502, { error: 'upstream', reason: String(err).slice(0, 160) });
+    }
+  }
+
   try {
     const base = (env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/+$/, '');
     const r = await fetch(base + '/v1/messages', {
@@ -71,16 +98,7 @@ export async function onRequest(context) {
     if (!r.ok) { const detail = (await r.text()).slice(0, 300); console.error('Anthropic error', r.status, detail); let reason = ''; try { reason = String(JSON.parse(detail)?.error?.message || '').slice(0, 160); } catch {} return json(502, { error: 'upstream', status: r.status, reason }); }
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('').trim();
-    const lines = text.split('\n');
-    let sources = [];
-    const idx = lines.findIndex((l) => /^SOURCES:/i.test(l.trim()));
-    if (idx >= 0) {
-      sources = lines[idx].replace(/^\s*SOURCES:\s*/i, '').split('|').map((s) => s.trim()).filter((s) => SOURCES.includes(s)).slice(0, 3);
-      lines.splice(idx, 1);
-    }
-    const answer = lines.join('\n').trim();
-    if (!answer) return json(502, { error: 'empty', stop: data.stop_reason || '', types: (data.content || []).map((c) => c.type), usage: data.usage || null });
-    return json(200, { answer, sources, model: MODEL });
+    return finish(text, MODEL, { stop: data.stop_reason || '' });
   } catch (err) {
     console.error(err);
     return json(502, { error: 'upstream' });
