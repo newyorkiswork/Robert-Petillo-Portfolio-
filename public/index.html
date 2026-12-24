@@ -422,8 +422,8 @@ body{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.answer) res = { answer: j.answer, sources: j.sources || [] };
       else if (r.status === 429 && j.error) res = { answer: j.error, sources: [] };
-      else { res = fallback(question); document.title = document.title.split(' | e:')[0] + ' | e:' + r.status + ' ' + JSON.stringify(j).slice(0, 140); }
-    } catch (e) { res = fallback(question); document.title = document.title.split(' | e:')[0] + ' | e:x ' + String(e).slice(0, 80); }
+      else { res = fallback(question); console.warn('ask fallback', r.status, j && j.error); }
+    } catch (e) { res = fallback(question); console.warn('ask fallback', String(e)); }
 
     think.remove();
     const a = el('p', 'a'); a.setAttribute('aria-hidden', 'true'); body.append(a);
